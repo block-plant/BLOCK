@@ -1,7 +1,7 @@
 /**
  * Author: KUNWAR
- * Date:   2026-09-02
- * Time:   23:10:56
+ * Date:   2026-09-15
+ * Time:   05:46:22
 **/
 
 #include <bits/stdc++.h>
@@ -29,7 +29,7 @@ using ld = long double;
 #define all(x) (x).begin(), (x).end()
 #define get_sum(v, total) for(auto &x : v) total += x
 #define cn continue
-#define op(x) cout << x << "\n"
+#define op(x) cout << x << endl
 
 // --- Input Macros ---
 #define read(...) __VA_ARGS__; read_input(__VA_ARGS__)
@@ -54,32 +54,54 @@ template <typename T> vector<vector<T>> in2D(int r, int c) { auto v = create2D<T
 template<typename T> void out2D(const vector<vector<T>>& vec) { for (size_t i = 0; i < vec.size(); ++i) { for (size_t j = 0; j < vec[i].size(); ++j) { cout << vec[i][j] << (j < vec[i].size() - 1 ? " " : ""); } cout << "\n"; } }
 
 void solve() {
-    l(n); 
-    l(k);
-    string s;
-    cin >>s ;
-    ll pos = 0;
-    f(i , 0 , n) {
-        if(s[i] == '0') {
-            if(k >= i - pos) {
-                k -= (i - pos);
-                swap(s[i], s[pos]);
-                pos++;
+    l(n);
+    vvll adj(n + 1);
+    for(int i  = 0 ; i < n - 1 ; i++) {
+        var(ll , u ,  v);
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    } 
+    auto a = in<ll>(n);
+    queue<ll> q ; 
+    vb vis(n + 1 , false);
+    q.push(1);
+    vis[1] = true;
+    ll i = 0 ;
+    if(a[i] != 1) {
+        cout << "No" << endl;
+        return; 
+    } 
+    i++ ;
+    vb visible(n + 1 , false); 
+    while(!q.empty()) {
+        ll cur = q.front();
+        q.pop();
+        set<ll> children;
+        for(auto child : adj[cur]) {
+            if(!vis[child]) {
+                children.insert(child);
+            }
+        }
+        ll cnt = children.size();
+        while(cnt--) {
+            if(children.count(a[i])) {
+                vis[a[i]] = true;
+                q.push(a[i]); 
+                i++;
             } 
             else {
-                swap(s[i], s[i - k]);
-                k = 0;
-                break;
+                cout << "No" << endl;
+                return;
             }
         }
     }
-    cout << s << endl;
+    cout << "Yes" << endl;
 }
 
 int main() {
     fastio();
-    l(t);
-    // ll t = 1;
+    // l(t);
+    ll t = 1 ;
     while(t--) {
         solve();
     }
