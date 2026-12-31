@@ -7,3 +7,5 @@
 4. always when you are at dp[i] think about jumps , how did you get here , use that recurrence term.
 
 5. always watch out for dimensions , if extra dimensions are needed are they are just 2 or 3.
+
+6. conditions for both forward and backward can be handled in the same loop, like 1741E.
